@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>3D Vision — Edmond Boyer</title><style>
+    :root {
+      --bg: #0b1220;
+      --surface: rgba(255,255,255,0.08);
+      --line: rgba(255,255,255,0.14);
+      --text: #eef4ff;
+      --muted: #b7c3d9;
+      --accent: #7fd4ff;
+      --accent-2: #79f0cf;
+      --shadow: 0 18px 50px rgba(0,0,0,0.28);
+      --radius: 24px;
+      --maxw: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(127,212,255,0.18), transparent 30%),
+        radial-gradient(circle at 85% 20%, rgba(121,240,207,0.14), transparent 25%),
+        linear-gradient(180deg, #08101d 0%, #0e1728 42%, #10182c 100%);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--maxw));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      background: rgba(8, 16, 29, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.95rem 0;
+    }
+
+    .brand {
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.03em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      padding: 0.45rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 3rem 0 1.4rem;
+    }
+
+    .hero-main,
+    .glass,
+    .gallery-card,
+    .pub-card,
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+    }
+
+    .hero-main {
+      width: 100%;
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      background:
+        linear-gradient(130deg, rgba(127,212,255,0.12), rgba(121,240,207,0.06)),
+        linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+    }
+
+    .hero-main::before {
+      content: "";
+      position: absolute;
+      inset: auto -60px -80px auto;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(127,212,255,0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1.5rem 2rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-photo {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hero-info {
+      margin-top: 0;
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .portrait-main {
+      width: 160px;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+    }
+
+    .eyebrow {
+      margin-top: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-2);
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4.3rem);
+      line-height: 1.02;
+      margin: 0 0 0.7rem;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+      max-width: 70ch;
+    }
+
+    .hero-text {
+      text-align: justify;
+      margin: 0 0 0.95rem;
+      color: #ecf3ff;
+      max-width: 78ch;
+    }
+
+    .teaser {
+      display: block;
+      max-width: 420px;
+      height: auto;
+      border-radius: 14px;
+      object-fit: contain;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      margin: 1rem auto;
+    }
+
+    .cta-row,
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .cta-row {
+      margin-top: 0.25rem;
+      justify-content: center;
+    }
+
+    .badges {
+      margin-top: 1rem;
+      justify-content: center;
+    }
+
+    .pill,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 0.25rem 0.55rem;
+      font-weight: 600;
+      font-size: 0.75 rem;
+      line-height: 1;
+    }
+
+    .pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #d9e7ff;
+      font-size: 0.92rem;
+    }
+
+    .button {
+      border: 1px solid transparent;
+      color: #05101f;
+      background: linear-gradient(135deg, var(--accent), #d9f4ff);
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .button:hover {
+      text-decoration: none;
+      filter: brightness(1.03);
+    }
+
+    .section {
+      padding: 0.6rem 0 1.25rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: clamp(1.6rem, 2.4vw, 2.2rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section p.lead {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+
+    .research-grid,
+    .teaching-grid,
+    .contact-grid,
+    .gallery-grid,
+    .pub-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .research-grid { grid-template-columns: repeat(3, 1fr); }
+    .teaching-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-grid { grid-template-columns: 1.1fr 0.9fr; }
+    .gallery-grid { grid-template-columns: 1.15fr 0.85fr; }
+
+    .glass {
+      padding: 1.25rem;
+    }
+
+    .glass h3 {
+      margin-top: 0;
+      margin-bottom: 0.55rem;
+      font-size: 1.08rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    .teaching-link {
+      display: block;
+      padding: 1rem 1.05rem;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .teaching-link:hover {
+      text-decoration: none;
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      min-height: 220px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 220px;
+    }
+
+    .gallery-caption {
+      padding: 1.25rem;
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    }
+
+    .pub-card {
+      padding: 1.35rem;
+    }
+
+    .pub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .pub-toolbar input,
+    .pub-toolbar select {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 0.8rem 0.9rem;
+      font: inherit;
+    }
+
+    .pub-toolbar input {
+      flex: 1 1 260px;
+      min-width: 220px;
+    }
+
+    .pub-status {
+      border-radius: 18px;
+      padding: 1rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px dashed rgba(255,255,255,0.14);
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .pub-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pub-item {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1rem;
+      padding: 1rem;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .pub-thumb {
+      aspect-ratio: 16 / 9;
+      width: 220px;
+      object-fit: contain;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: linear-gradient(135deg, rgba(127,212,255,0.16), rgba(121,240,207,0.12));
+    }
+    .pub-thumb2 {
+      width: 220px;
+      aspect-ratio: 2 / 1;   /* plus large que 16:9 */
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+    }
+
+    .pub-title {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .pub-meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .pub-desc {
+      margin: 0.6rem 0 0;
+      color: #dde8fb;
+      font-size: 0.97rem;
+    }
+
+    .pub-links {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+    }
+
+    .pub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.78rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #f1f6ff;
+      font-size: 0.92rem;
+      font-weight: 650;
+    }
+
+    .pub-link:hover {
+      text-decoration: none;
+      background: rgba(255,255,255,0.11);
+    }
+
+    .contact-card {
+      padding: 1.25rem;
+    }
+
+    footer {
+      padding: 1rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    code.inline {
+      padding: 0.18rem 0.45rem;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 1080px) {
+      .gallery-grid,
+      .contact-grid,
+      .research-grid,
+      .teaching-grid,
+      .pub-item {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo,
+      .hero-info {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .portrait-main {
+        width: 140px;
+      }
+
+      .gallery-card {
+        grid-template-columns: 1fr;
+      }
+
+      .pub-item {
+        padding: 0.9rem;
+      }
+
+      .hero-main {
+        padding: 1.4rem;
+      }
+    }
+  
+body {min-height:100vh} .course {max-width:900px;margin:0 auto 2rem} .course h2 {font-size:1.45rem;margin:1.6rem 0 .5rem} .course li {margin:.35rem 0} .course a:focus-visible {outline:2px solid var(--accent)} .course-header {margin-bottom:1rem} .course-header h1 {font-size:clamp(2rem,4vw,3rem)}
+</style></head><body><header class="topbar"><div class="container nav"><a class="brand" href="index.html">Edmond Boyer</a><nav class="nav-links" aria-label="Primary"><a href="index.html#home">Home</a><a href="index.html#research">Research</a><a href="index.html#publications">Publications</a><a href="index.html#teaching">Teaching</a><a href="index.html#contact">Contact</a></nav></div></header><main class="container"><div class="hero course-header"><div class="hero-main"><div class="eyebrow">Mosig M2 – GVR</div><h1>3D Vision</h1><a href="index.html#teaching">← Back to teaching</a></div></div><article class="glass course">
+<!-- title and content -->
+
+
+
+<p style="text-align: center;">
+	Edmond.Boyer</p>
+
+<h2>
+	Lectures:</h2>
+<ol>
+<li>
+<a href="Teaching/M2R/Geometry1.pdf">Geometry 1</a>:
+		<ol>
+<li>
+				Projective geometry</li>
+<li>
+				Single view geometry</li>
+</ol>
+
+</li>
+<li>
+<a href="Teaching/M2R/Geometry2.pdf">Geometry 2</a>:
+		<ol>
+<li>
+				Image Mosaics</li>
+<li>
+				Two view geometry</li>
+</ol>
+
+</li>
+<li>
+		3D Shape Modeling: <a href="Teaching/M2R/ShapeModeling.pdf">Shape and Appearance</a>
+
+</li>
+<li>
+		3D Shape Modeling: <a href="Teaching/M2R/ShapeModeling2.pdf">Data Driven Strategies</a></li>
+</ol>
+<h2>
+	Practical Work:</h2>
+<ul>
+<li>
+		3D Shape Modeling (<a href="Teaching/M2R/TPs/3DShapeModeling.pdf">subject</a>, <a href="Teaching/M2R/TPs/3DShapeModeling.tar.gz">archive</a>)</li>
+</ul>
+<h2>
+	Exercises:</h2>
+<ul>
+<li>
+<a href="Teaching/M2R/exercises.pdf">Questions and corrections</a>.</li>
+</ul>
+<h2>
+	Exams:</h2>
+<ul>
+<li>
+<a href="Teaching/M2R/exa15.pdf">Exam'15</a>, <a href="Teaching/M2R/exa17.pdf">Exam'17</a>, <a href="Teaching/M2R/exa18.pdf">Exam'18</a>, <a href="Teaching/M2R/exa19.pdf">Exam'19</a>, <a href="Teaching/M2R/exa20.pdf">Exam'20</a>, <a href="Teaching/M2R/exa21.pdf">Exam'21</a>, <a href="Teaching/M2R/exa22.pdf">Exam'22</a>.</li>
+</ul>
+<div>
+	Below some materials used during the course on 3D Vision in the Graphics-Vision-Robotics (<a href="http://mosig.imag.fr/ProgramEn/M2S1#GVR">GVR</a>) program of  the  <a href="http://mosig.imag.fr">Mosig</a> master (Grenoble Alpes University):</div>
+<ul>
+<li>
+<a href="Teaching/M2R/geoProj.pdf">Projective Geometry</a></li>
+<li>
+<a href="Teaching/M2R/ShapeModeling.pdf">4D Shape Modeling</a></li>
+</ul>
+</article></main></body></html>
