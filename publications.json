@@ -1,5 +1,112 @@
 [
   {
+    "title": "VisDom: Sparse Novel View Synthesis with Visible Domain Constraint",
+    "authors": [
+      "Mariia Gladkova",
+      "Tarun Yenamandra",
+      "Edmond Boyer",
+      "Robert Maier",
+      "Tony Tung",
+      "Daniel Cremers"
+    ],
+    "authors_full": "Mariia Gladkova, Tarun Yenamandra, Edmond Boyer, Robert Maier, Tony Tung, Daniel Cremers",
+    "year": 2026,
+    "venue": "GCPR 2026 (Oral)",
+    "pdf": "https://arxiv.org/pdf/2606.20531",
+    "thumbnail": "assets/publications/visdom.png",
+    "url": "https://arxiv.org/abs/2606.20531",
+    "github": "https://tarun738.github.io/visdom/",
+    "code": "https://github.com/tarun738/visdom-code-release",
+    "video": "",
+    "bibtex_url": "",
+    "scholar_url": ""
+  },
+  {
+    "title": "Surface Reconstruction from Range Scans Under Visibility Constraints",
+    "authors": [
+      "Gabriel Lenain",
+      "Edmond Boyer",
+      "Jean Ponce"
+    ],
+    "authors_full": "Gabriel Lenain, Edmond Boyer, Jean Ponce",
+    "year": 2026,
+    "venue": "arXiv, 2026",
+    "pdf": "https://arxiv.org/pdf/2610.18005",
+    "thumbnail": "assets/publications/visibility-recon.png",
+    "url": "https://arxiv.org/abs/2610.18005",
+    "github": "https://gabriellenain.github.io/visibility-recon/",
+    "code": "",
+    "video": "",
+    "bibtex_url": "",
+    "scholar_url": ""
+  },
+  {
+    "title": "Physics-Based Simulation of Contact-Induced Facial Wrinkling",
+    "authors": [
+      "Juan Sebastian Montes Maestre",
+      "Ladislav Kavan",
+      "Edmond Boyer",
+      "Ryan Goldade",
+      "Stelian Coros",
+      "Bernhard Thomaszewski"
+    ],
+    "authors_full": "Juan Sebastian Montes Maestre, Ladislav Kavan, Edmond Boyer, Ryan Goldade, Stelian Coros, Bernhard Thomaszewski",
+    "year": 2026,
+    "venue": "Computer Graphics Forum (Proc. ACM/EG SCA 2026)",
+    "pdf": "https://arxiv.org/pdf/2607.04768",
+    "thumbnail": "assets/publications/facial-wrinkling.jpg",
+    "url": "https://arxiv.org/abs/2607.04768",
+    "github": "https://thomaszewski.com/projects/face-wrinkling/index.html",
+    "code": "",
+    "video": "https://www.youtube.com/watch?v=UCOfzeEpu2E",
+    "bibtex_url": "",
+    "scholar_url": ""
+  },
+  {
+    "title": "PAGaS: Pixel-Aligned 1DoF Gaussian Splatting for Depth Refinement",
+    "authors": [
+      "David Recasens",
+      "Robert Maier",
+      "Aljaz Bozic",
+      "Stephane Grabli",
+      "Javier Civera",
+      "Tony Tung",
+      "Edmond Boyer"
+    ],
+    "authors_full": "David Recasens, Robert Maier, Aljaz Bozic, Stephane Grabli, Javier Civera, Tony Tung, Edmond Boyer",
+    "year": 2026,
+    "venue": "CVPR 2026 Workshops (3DMV)",
+    "pdf": "https://arxiv.org/pdf/2604.22129",
+    "thumbnail": "assets/publications/pagas.png",
+    "url": "https://arxiv.org/abs/2604.22129",
+    "github": "https://davidrecasens.github.io/pagas/",
+    "code": "https://github.com/UZ-SLAMLab/pagas",
+    "video": "",
+    "bibtex_url": "",
+    "scholar_url": ""
+  },
+  {
+    "title": "CVTSplat: Multi-view Reconstruction Using an Adaptive Centroidal Voronoi Tessellation",
+    "authors": [
+      "Briac Toussaint",
+      "Diego Thomas",
+      "Jean-Sébastien Franco",
+      "Edmond Boyer",
+      "Christian Theobalt"
+    ],
+    "authors_full": "Briac Toussaint, Diego Thomas, Jean-Sébastien Franco, Edmond Boyer, Christian Theobalt",
+    "year": 2026,
+    "venue": "arXiv, 2026",
+    "pdf": "https://arxiv.org/pdf/2610.35347",
+    "thumbnail": "assets/publications/cvtsplat.png",
+    "url": "https://arxiv.org/abs/2610.35347",
+    "github": "",
+    "code": "",
+    "video": "",
+    "bibtex_url": "",
+    "scholar_url": ""
+  },
+  {
     "title": "VortSDF: 3D Modeling with Centroidal Voronoi Tessellation on Signed Distance Field",
     "authors": "Diego Thomas, Briac Toussaint, Jean-Sebastien Franco, Edmond Boyer",
     "authors_full": "Diego Thomas, Briac Toussaint, Jean-Sebastien Franco, Edmond Boyer",

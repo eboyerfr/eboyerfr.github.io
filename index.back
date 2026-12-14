@@ -8,9 +8,7 @@
   <style>
     :root {
       --bg: #0b1220;
-      --bg-soft: #111a2d;
       --surface: rgba(255,255,255,0.08);
-      --surface-2: rgba(255,255,255,0.12);
       --line: rgba(255,255,255,0.14);
       --text: #eef4ff;
       --muted: #b7c3d9;
@@ -35,10 +33,17 @@
       line-height: 1.65;
     }
 
-    a { color: var(--accent); text-decoration: none; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
     a:hover { text-decoration: underline; }
 
-    img { max-width: 100%; display: block; }
+    img {
+      max-width: 100%;
+      display: block;
+    }
 
     .container {
       width: min(calc(100% - 2rem), var(--maxw));
@@ -92,8 +97,6 @@
       padding: 3rem 0 1.4rem;
     }
 
-    
-
     .hero-main,
     .glass,
     .gallery-card,
@@ -106,25 +109,15 @@
     }
 
     .hero-main {
-      width:100%
+      width: 100%;
       padding: 2.5rem;
       position: relative;
       overflow: hidden;
-      min-height: 400px;
       background:
         linear-gradient(130deg, rgba(127,212,255,0.12), rgba(121,240,207,0.06)),
         linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
     }
-    .hero-content {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 1.5rem;
-      align-items: start;
-    }
 
-    .hero-text-block {
-      max-width: 800px;
-    }
     .hero-main::before {
       content: "";
       position: absolute;
@@ -136,7 +129,37 @@
       pointer-events: none;
     }
 
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 1.5rem 2rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-photo {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .hero-info {
+      margin-top: 0;
+      grid-column: 2;
+      grid-row: 1;
+      min-width: 0;
+    }
+
+    .portrait-main {
+      width: 160px;
+      height: auto;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.15);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.3);
+    }
+
     .eyebrow {
+      margin-top: 0;
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
@@ -144,7 +167,7 @@
       text-transform: uppercase;
       letter-spacing: 0.18em;
       color: var(--accent-2);
-      margin-bottom: 1rem;
+      margin-bottom: 0.45rem;
       font-weight: 700;
     }
 
@@ -159,24 +182,43 @@
       font-size: 1.12rem;
       color: var(--muted);
       margin-bottom: 1.1rem;
-      max-width: 62ch;
+      max-width: 70ch;
     }
 
     .hero-text {
-      max-width: 70ch;
-      margin: 0;
+      text-align: justify;
+      margin: 0 0 0.95rem;
       color: #ecf3ff;
+      max-width: 78ch;
     }
 
-    .badges, .cta-row, .quick-links {
+    .teaser {
+      display: block;
+      max-width: 420px;
+      height: auto;
+      border-radius: 14px;
+      object-fit: contain;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+      margin: 1rem auto;
+    }
+
+    .cta-row,
+    .badges {
       display: flex;
       flex-wrap: wrap;
       gap: 0.7rem;
     }
 
-    .badges { margin: 1.3rem 0 0.9rem; }
-    .cta-row { margin-top: 1.4rem; }
-    .quick-links { margin-top: 1rem; }
+    .cta-row {
+      margin-top: 0.25rem;
+      justify-content: center;
+    }
+
+    .badges {
+      margin-top: 1rem;
+      justify-content: center;
+    }
 
     .pill,
     .button {
@@ -184,8 +226,10 @@
       align-items: center;
       justify-content: center;
       border-radius: 999px;
-      padding: 0.72rem 1rem;
-      font-weight: 650;
+      padding: 0.25rem 0.55rem;
+      font-weight: 600;
+      font-size: 0.75 rem;
+      line-height: 1;
     }
 
     .pill {
@@ -207,65 +251,9 @@
       border-color: rgba(255,255,255,0.12);
     }
 
-    .button:hover { text-decoration: none; filter: brightness(1.03); }
-
-    .hero-side {
-      display: grid;
-      gap: 1.25rem;
-    }
-
-    .teaser-card {
-      padding: 1rem;
-      display: grid;
-      gap: 0.9rem;
-    }
-
-    .teaser {
-      width: 100%;
-      max-width:350px;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-      border-radius: 12px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-    }
-  .portrait {
-      width: 160px;
-      height: auto;
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.15);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-      float: left;
-      margin-left: 1.2rem;
-      margin-bottom: 0.5rem;
-    }
-    .teaser-note {
-      padding: 0.9rem 1rem;
-      border-radius: 18px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.08);
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.8rem;
-    }
-
-    .stat {
-      padding: 1rem;
-      border-radius: 20px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .stat strong {
-      display: block;
-      font-size: 1.4rem;
-      color: #fff;
-      line-height: 1;
-      margin-bottom: 0.3rem;
+    .button:hover {
+      text-decoration: none;
+      filter: brightness(1.03);
     }
 
     .section {
@@ -364,7 +352,8 @@
       margin-bottom: 1rem;
     }
 
-    .pub-toolbar input, .pub-toolbar select {
+    .pub-toolbar input,
+    .pub-toolbar select {
       border: 1px solid rgba(255,255,255,0.12);
       background: rgba(255,255,255,0.08);
       color: var(--text);
@@ -403,11 +392,18 @@
 
     .pub-thumb {
       aspect-ratio: 16 / 9;
-      width: 100%;
-      object-fit: cover;
+      width: 220px;
+      object-fit: contain;
       border-radius: 16px;
       border: 1px solid rgba(255,255,255,0.1);
       background: linear-gradient(135deg, rgba(127,212,255,0.16), rgba(121,240,207,0.12));
+    }
+    .pub-thumb2 {
+      width: 220px;
+      aspect-ratio: 2 / 1;   /* plus large que 16:9 */
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
     }
 
     .pub-title {
@@ -448,7 +444,10 @@
       font-weight: 650;
     }
 
-    .pub-link:hover { text-decoration: none; background: rgba(255,255,255,0.11); }
+    .pub-link:hover {
+      text-decoration: none;
+      background: rgba(255,255,255,0.11);
+    }
 
     .contact-card {
       padding: 1.25rem;
@@ -471,7 +470,6 @@
     }
 
     @media (max-width: 1080px) {
-      .hero-grid,
       .gallery-grid,
       .contact-grid,
       .research-grid,
@@ -479,15 +477,39 @@
       .pub-item {
         grid-template-columns: 1fr;
       }
-
-      .stats { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 760px) {
-      .nav { flex-direction: column; align-items: flex-start; }
-      .stats { grid-template-columns: 1fr; }
-      .gallery-card { grid-template-columns: 1fr; }
-      .pub-item { padding: 0.9rem; }
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-photo,
+      .hero-info {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .portrait-main {
+        width: 140px;
+      }
+
+      .gallery-card {
+        grid-template-columns: 1fr;
+      }
+
+      .pub-item {
+        padding: 0.9rem;
+      }
+
+      .hero-main {
+        padding: 1.4rem;
+      }
     }
   </style>
 </head>
@@ -499,7 +521,6 @@
         <a href="#home">Home</a>
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
-        <a href="#teaching">Teaching</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -508,87 +529,87 @@
   <main class="container">
     <section id="home" class="hero">
       <div class="hero-main">
-        <div class="hero-content">
-          
-          <img class="portrait-main" src="assets/portrait.jpg" alt="Edmond Boyer">
-          <div class="eyebrow">3D Vision · Dynamic Modeling · Medical Diagnosis</div>
-          <h1>Edmond Boyer</h1>
-          
-          
-          
-          <div class="hero-subtitle">Senior researcher at INRIA working on 3D dynamic modeling from images and videos, motion perception, and immersive visual computing.</div>
-          <p class="hero-text">
-            Edmond Boyer is a senior researcher at <a href="https://www.inria.fr/" target="_blank" rel="noopener">INRIA</a>. His research interests include 3D dynamic modelling from images and videos, motion perception and analysis from videos, and computational methods for medical diagnosis from imaging and motion data. From December 2022 to December 2025 he was on leave with Meta Reality Labs in Zurich. Before that, he was at <a href="https://www.inria.fr/fr/centre-inria-de-luniversite-grenoble-alpes" target="_blank" rel="noopener">INRIA Grenoble Rhône-Alpes</a>, where he created and led the <a href="https://team.inria.fr/morpheo/" target="_blank" rel="noopener">Morpheo</a> team on the capture and analysis of moving shapes using visual cues. 
-            From 1998 to 2010, he was associate professor of computer science at Université Joseph Fourier, now part of <a href="https://www.univ-grenoble-alpes.fr/" target="_blank" rel="noopener">Université Grenoble Alpes</a>. He is also co-founder of <a href="https://www.4dviews.com/" target="_blank" rel="noopener">4DViews</a>, a company specialized in 4D acquisition.
-          </p>
+        <div class="hero-layout">
+          <div class="hero-photo">
+            <img class="portrait-main"
+                 src="assets/portrait.jpg"
+                 alt="Edmond Boyer"
+                 onerror="this.src='myself.jpg'; this.onerror=function(){this.style.display='none';};" />
           </div>
-          <div class="teaser-card">
-            <img class="teaser" src="assets/4Drunner.png" alt="Running Sequence" onerror="this.src='myself.jpg'; this.onerror=function(){this.style.display='none';};" />
-          </div>
-          <div class="cta-row">
-            <a class="button" href="#publications">Explore publications</a>
-            <a class="button secondary" href="https://scholar.google.com/citations?user=bxcnXn8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
-            <a class="button secondary" href="#contact">Contact</a>
+
+          <div class="hero-info">
+            <div class="eyebrow">3D Vision · Dynamic Modeling · Medical Diagnosis</div>
+
+            <h1>Edmond Boyer</h1>
+
+            <div class="hero-subtitle">
+              Senior researcher at INRIA working on 3D dynamic modeling from images and videos.
+            </div>
+
+            <p class="hero-text">
+              Edmond Boyer is a senior researcher at
+              <a href="https://www.inria.fr/en" target="_blank" rel="noopener">INRIA</a> and a member of the <a href="https://www-ljk.imag.fr/?lang=en" target=""_blank" rel=""noopener">laboratoire jean Kuntzmann</a> (LJK).
+              His research interests include 3D dynamic modelling from images and videos, motion perception and analysis from videos, and computational methods for medical diagnosis from imaging and motion data. From December 2022 to December 2025 he was on leave with Meta Reality Labs in Zurich.
+            </p>
+
+            <p class="hero-text">
+              Before that, he was at
+              <a href="https://www.inria.fr/en/inria-centre-university-grenoble-alpes" target="_blank" rel="noopener">INRIA Grenoble Rhône-Alpes</a>,
+              where he created and led the
+              Morpheo 
+              team on the capture and analysis of moving shapes using visual cues. From 1998 to 2010, he was associate professor of computer science at Université Joseph Fourier, now part of
+              <a href="https://www.univ-grenoble-alpes.fr/english/" target="_blank" rel="noopener">Université Grenoble Alpes</a>.
+              He is also co-founder of
+              <a href="https://www.4dviews.com/" target="_blank" rel="noopener">4DViews</a>,
+              a company specialized in 4D acquisition. Edmond Boyer is an ELLIS Fellow, a member of the board of the European Computer Vision Association, and a member of the 3DV Conference Steering Committee.
+            </p></p>
+             
+            <img class="teaser"
+                 src="assets/4Drunner.png"
+                 alt="Running Sequence"
+                 onerror="this.src='myself.jpg'; this.onerror=function(){this.style.display='none';};" />
+            <div class="cta-row">
+              <a class="button" href="#publications">Explore publications</a>
+              <a class="button" href="#contact">Contact</a>
+            </div>
           </div>
         </div>
-      
-        
       </div>
     </section>
-
-    <!-- <section class="section" aria-label="Visual highlights">
-      <div class="gallery-grid">
-        <div class="gallery-card">
-          <img src="assets/hero_research.jpg" alt="Research visual" onerror="this.src='https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80';" />
-          <div class="gallery-caption">
-            <h3 style="margin-top:0;">A more visual homepage</h3>
-            <p class="muted" style="margin-bottom:0;">
-              Add one or two research visuals here: capture rigs, dynamic reconstructions, avatars, or teaser collages. The right side can be replaced with any figure or montage from your recent work.
-            </p>
-          </div>
-        </div>
-        <div class="glass">
-          <h3>Selected themes</h3>
-          <p class="muted">The current design is intentionally image-forward so the site feels closer to a modern lab or faculty page than to a plain profile page.</p>
-          <div class="badges" style="margin-top:1rem;">
-            <span class="pill">Human capture</span>
-            <span class="pill">Dynamic scenes</span>
-            <span class="pill">Neural representations</span>
-            <span class="pill">Motion analysis</span>
-            <span class="pill">Interactive environments</span>
-          </div>
-        </div>
-      </div>
-    </section> -->
 
     <section id="research" class="section">
       <div class="section-head">
         <div>
           <h2>Research</h2>
-          <p class="lead">Topics I work on.</p>
+          <p class="lead">Current Topics.</p>
         </div>
       </div>
+
       <div class="research-grid">
         <article class="glass">
           <h3>3D dynamic modelling</h3>
           <p class="muted">Reconstruction and modeling of dynamic objects, humans, and scenes from images and videos.</p>
         </article>
+
         <article class="glass">
           <h3>Motion perception</h3>
           <p class="muted">Perception, tracking, and analysis of motion from monocular and multi-view video streams.</p>
         </article>
+
         <article class="glass">
-          <h3>3D Vision for Medical Applications</h3>
-          <p class="muted">3D motion capture and analysis for medical diagnosis.</p>
+          <h3>Medical applications</h3>
+          <p class="muted">3D vision and motion analysis for medical diagnosis, including dynamic biomarkers and patient-specific models.</p>
         </article>
       </div>
     </section>
+
+    
 
     <section id="publications" class="section">
       <div class="section-head">
         <div>
           <h2>Publications</h2>
-          <p class="lead">Searchable publication cards with teaser images, PDF and video links when available.</p>
+          <p class="lead"></p>
         </div>
       </div>
 
@@ -596,13 +617,13 @@
         <div class="pub-toolbar">
           <input id="pub-search" type="search" placeholder="Search by title, author, venue, keyword, or year" aria-label="Search publications" />
           <select id="pub-year" aria-label="Filter by year">
-            <option value="">All years</option>
+            <option value="" selected>All Years</option>
           </select>
           <a class="button secondary" href="https://scholar.google.com/citations?user=bxcnXn8AAAAJ&hl=en" target="_blank" rel="noopener">Full Google Scholar profile</a>
         </div>
 
         <div id="pub-status" class="pub-status">
-          Configure <code class="inline">PUBLICATIONS_ENDPOINT</code> below or use the local <code class="inline">publications.json</code> file. The page is already ready to render teaser images, abstracts, PDF links, and videos.
+          Configure <code class="inline">PUBLICATIONS_ENDPOINT</code> below or use the local <code class="inline">publications.json</code> file.
         </div>
 
         <div id="pub-list" class="pub-grid"></div>
@@ -613,15 +634,17 @@
       <div class="section-head">
         <div>
           <h2>Teaching</h2>
-          <p class="lead">Courses I used to teach.</p>
+          <p class="lead">Some lectures I used to give at the Université Grenoble Alpes (UGA).</p>
         </div>
       </div>
+
       <div class="teaching-grid">
-        <a class="teaching-link" href="https://morpheo.inrialpes.fr/~Boyer/teaching/Mosig1/" target="_blank" rel="noopener">
+        <a class="teaching-link" href="https://morpheo.inrialpes.fr/people/Boyer/index.php?id=m1-mosig" target="_blank" rel="noopener">
           <strong>Introduction to Visual Computing</strong><br />
           <span class="muted">Mosig 1</span>
         </a>
-        <a class="teaching-link" href="https://morpheo.inrialpes.fr/~Boyer/teaching/GVR/" target="_blank" rel="noopener">
+
+        <a class="teaching-link" href="https://morpheo.inrialpes.fr/people/Boyer/index.php?id=3d-vision" target="_blank" rel="noopener">
           <strong>3D Vision</strong><br />
           <span class="muted">Mosig 2 – GVR</span>
         </a>
@@ -634,24 +657,23 @@
           <h2>Contact</h2>
         </div>
       </div>
+
       <div class="contact-grid">
         <div class="contact-card">
-          <strong>INRIA Grenoble Rhône-Alpes – Morpheo Team</strong><br />
+          <strong>INRIA Grenoble Rhône-Alpes </strong><br />
           655, avenue de l'Europe<br />
           38334 Saint Ismier – France<br /><br />
           Tel: +33 476 61 53 54<br />
           Email: <span id="email"></span>
-          <script>
-            const e = ["edmond.boyer", "inria.fr"];
-            document.getElementById("email").innerHTML =
-            `<a href="mailto:${e[0]}@${e[1]}">${e[0]}@${e[1]}</a>`;
-          </script>
         </div>
+
         <div class="contact-card">
-          <strong>External profiles</strong><br /><br />
+          <strong>External links</strong><br />
+           <a href="https://team.inria.fr/kinetix/" target="_blank" rel="noopener">Kinetix team</a><br />
           <a href="https://scholar.google.com/citations?user=bxcnXn8AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><br />
-          <a href="https://team.inria.fr/morpheo/" target="_blank" rel="noopener">Morpheo team</a><br />
-          <a href="https://www.4dviews.com/" target="_blank" rel="noopener">4DViews</a>
+          <a href="https://dblp.org/search?q=edmond+boyer" target="_blank" rel="noopener">dblp</a><br />
+          <a href="https://www.4dviews.com/" target="_blank" rel="noopener">4DViews Company</a><br />
+           <a href="https://kinovis.inria.fr" target="_blank" rel="noopener">Kinovis Multi-Camera Platform</a>
         </div>
       </div>
     </section>
@@ -661,229 +683,197 @@
   </main>
 
   <script>
-    /*
-      PUBLICATION SETUP
-      -----------------
-      Option A (recommended for GitHub Pages): keep a publications.json file in your repo.
-      Option B: point PUBLICATIONS_ENDPOINT to a serverless endpoint that prepares the JSON for you.
+  const e = ["edmond.boyer", "inria.fr"];
+  document.getElementById("email").innerHTML =
+    `<a href="mailto:${e[0]}@${e[1]}">${e[0]}@${e[1]}</a>`;
 
-      IMPORTANT ABOUT GOOGLE SCHOLAR:
-      Google Scholar does not provide an official browser-side API for profile publications,
-      and direct client-side scraping is usually blocked. For a robust GitHub Pages setup,
-      use a small pre-processing script that exports publications.json from Scholar / DBLP / OpenAlex.
+  const SCHOLAR_PROFILE = "https://scholar.google.com/citations?user=bxcnXn8AAAAJ&hl=en";
+  const LOCAL_PUBLICATIONS_JSON = "publications.json";
+  const PUBLICATIONS_ENDPOINT = "";
 
-      Supported JSON format:
-      {
-        "items": [
-          {
-            "title": "Paper title",
-            "authors": "A. Author, E. Boyer",
-            "venue": "CVPR",
-            "year": 2025,
-            "abstract": "Optional short description",
-            "teaser": "assets/publications/paper1.jpg",
-            "pdf": "https://.../paper.pdf",
-            "video": "https://.../video",
-            "project": "https://...",
-            "scholar": "https://scholar.google.com/...",
-            "code": "https://github.com/...",
-            "keywords": ["3d", "dynamic", "human"]
-          }
-        ]
-      }
-    */
+  const pubListEl = document.getElementById("pub-list");
+  const pubStatusEl = document.getElementById("pub-status");
+  const pubSearchEl = document.getElementById("pub-search");
+  const pubYearEl = document.getElementById("pub-year");
 
-    const SCHOLAR_PROFILE = "https://scholar.google.com/citations?user=bxcnXn8AAAAJ&hl=en";
-    const LOCAL_PUBLICATIONS_JSON = "publications.json";
-    const PUBLICATIONS_ENDPOINT = ""; // optional: remote JSON endpoint
+  const defaultPubYear = "2024";
 
-    const pubListEl = document.getElementById("pub-list");
-    const pubStatusEl = document.getElementById("pub-status");
-    const pubSearchEl = document.getElementById("pub-search");
-    const pubYearEl = document.getElementById("pub-year");
+  let publications = [];
+  let allPublications = [];
+  let visiblePublications = [];
 
-    let publications = [];
+  function safeText(value) {
+    return (value ?? "").toString();
+  }
 
-    function safeText(value) {
-      return (value ?? "").toString();
+  function normalizePub(item) {
+    return {
+      title: safeText(item.title) || "Untitled publication",
+      authors: safeText(item.authors),
+      venue: safeText(item.venue || item.journal || item.booktitle),
+      year: safeText(item.year),
+      abstract: safeText(item.abstract || item.summary || item.description),
+      teaser: safeText(item.teaser || item.thumbnail || item.image),
+      pdf: safeText(item.pdf),
+      video: safeText(item.video),
+      code: safeText(item.code),
+      github: safeText(item.github),
+      bibtex_url: safeText(item.bibtex_url),
+      keywords: Array.isArray(item.keywords) ? item.keywords.map(String) : []
+    };
+  }
+
+  function escapeHtml(str) {
+    return safeText(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function makePublicationCard(pub) {
+    const article = document.createElement("article");
+    article.className = "pub-item";
+
+    const teaser = pub.teaser
+      ? `<img class="pub-thumb" src="${escapeHtml(pub.teaser)}" alt="Teaser for ${escapeHtml(pub.title)}" loading="lazy" />`
+      : `<div class="pub-thumb" aria-hidden="true"></div>`;
+
+    const meta = [pub.authors, pub.venue, pub.year].filter(Boolean).join(" · ");
+    const description = pub.abstract ? `<p class="pub-desc">${escapeHtml(pub.abstract)}</p>` : "";
+
+    const links = [];
+    if (pub.pdf) links.push(`<a class="pub-link" href="${escapeHtml(pub.pdf)}" target="_blank" rel="noopener">PDF</a>`);
+    if (pub.video) links.push(`<a class="pub-link" href="${escapeHtml(pub.video)}" target="_blank" rel="noopener">Video</a>`);
+    if (pub.code) links.push(`<a class="pub-link" href="${escapeHtml(pub.code)}" target="_blank" rel="noopener">Code</a>`);
+    if (pub.github) links.push(`<a class="pub-link" href="${escapeHtml(pub.github)}" target="_blank" rel="noopener">Project page</a>`);
+    if (pub.bibtex_url) links.push(`<a class="pub-link" href="${escapeHtml(pub.bibtex_url)}" target="_blank" rel="noopener">BibTeX</a>`);
+
+    article.innerHTML = `
+      ${teaser}
+      <div>
+        <h3 class="pub-title">${escapeHtml(pub.title)}</h3>
+        <p class="pub-meta">${escapeHtml(meta)}</p>
+        ${description}
+        <div class="pub-links">${links.join("")}</div>
+      </div>
+    `;
+
+    return article;
+  }
+
+  function populateYearFilter(items) {
+    const years = [...new Set(
+      items.map((p) => String(p.year || "").trim()).filter(Boolean)
+    )].sort((a, b) => Number(b) - Number(a));
+
+    pubYearEl.innerHTML =
+      '<option value="">All Years</option>' +
+      years.map((y) => `<option value="${escapeHtml(y)}">${escapeHtml(y)}</option>`).join("");
+
+    if (years.includes(defaultPubYear)) {
+      pubYearEl.value = defaultPubYear;
+    } else {
+      pubYearEl.value = "";
+    }
+  }
+
+  function renderPublications(items) {
+    pubListEl.innerHTML = "";
+
+    if (!items.length) {
+      pubStatusEl.style.display = "block";
+      pubStatusEl.innerHTML =
+        `No publication matches the current filters. You can still browse the <a href="${SCHOLAR_PROFILE}" target="_blank" rel="noopener">Google Scholar profile</a>.`;
+      return;
     }
 
-    function normalizePub(item) {
-      return {
-        title: safeText(item.title) || "Untitled publication",
-        authors: safeText(item.authors),
-        venue: safeText(item.venue || item.journal || item.booktitle),
-        year: safeText(item.year),
-        abstract: safeText(item.abstract || item.summary || item.description),
-        teaser: safeText(item.teaser || item.thumbnail || item.image),
-        pdf: safeText(item.pdf),
-        video: safeText(item.video),
-        project: safeText(item.project || item.url),
-        scholar: safeText(item.scholar),
-        code: safeText(item.code),
-        keywords: Array.isArray(item.keywords) ? item.keywords.map(String) : []
-      };
-    }
+    pubStatusEl.style.display = "none";
+    items.forEach((pub) => pubListEl.appendChild(makePublicationCard(pub)));
+  }
 
-    function makePublicationCard(pub) {
-      const article = document.createElement("article");
-      article.className = "pub-item";
+  function applyFilters() {
+    const selectedYear = pubYearEl.value || "";
+    const query = (pubSearchEl.value || "").trim().toLowerCase();
 
-      const teaser = pub.teaser
-        ? `<img class="pub-thumb" src="${pub.teaser}" alt="Teaser for ${pub.title}" loading="lazy" />`
-        : `<div class="pub-thumb" aria-hidden="true"></div>`;
+    visiblePublications = allPublications.filter((p) => {
+      const matchYear = selectedYear === "" || String(p.year || "") === selectedYear;
 
-      const meta = [pub.authors, pub.venue, pub.year].filter(Boolean).join(" · ");
-      const description = pub.abstract ? `<p class="pub-desc">${pub.abstract}</p>` : "";
+      const haystack = [
+        p.title || "",
+        p.authors || "",
+        p.venue || "",
+        p.year || "",
+        ...(Array.isArray(p.keywords) ? p.keywords : [])
+      ].join(" ").toLowerCase();
 
-      const links = [];
-      if (pub.pdf) links.push(`<a class="pub-link" href="${pub.pdf}" target="_blank" rel="noopener">PDF</a>`);
-      if (pub.video) links.push(`<a class="pub-link" href="${pub.video}" target="_blank" rel="noopener">Video</a>`);
-      if (pub.project) links.push(`<a class="pub-link" href="${pub.project}" target="_blank" rel="noopener">Project</a>`);
-      if (pub.code) links.push(`<a class="pub-link" href="${pub.code}" target="_blank" rel="noopener">Code</a>`);
-      if (pub.scholar) links.push(`<a class="pub-link" href="${pub.scholar}" target="_blank" rel="noopener">Scholar</a>`);
-      if (!pub.scholar) links.push(`<a class="pub-link" href="${SCHOLAR_PROFILE}" target="_blank" rel="noopener">Scholar profile</a>`);
+      const matchSearch = query === "" || haystack.includes(query);
 
-      article.innerHTML = `
-        ${teaser}
-        <div>
-          <h3 class="pub-title">${pub.title}</h3>
-          <p class="pub-meta">${meta}</p>
-          ${description}
-          <div class="pub-links">${links.join("")}</div>
-        </div>
-      `;
-      return article;
-    }
+      return matchYear && matchSearch;
+    });
 
-    function populateYearFilter(items) {
-      const years = [...new Set(items.map((p) => p.year).filter(Boolean))].sort((a, b) => Number(b) - Number(a));
-      pubYearEl.innerHTML = '<option value="">All years</option>' + years.map((y) => `<option value="${y}">${y}</option>`).join("");
-    }
+    renderPublications(visiblePublications);
+  }
 
-    function renderPublications(items) {
-      pubListEl.innerHTML = "";
-      if (!items.length) {
-        pubStatusEl.style.display = "block";
-        pubStatusEl.innerHTML = `No publication matches the current filters. You can still browse the <a href="${SCHOLAR_PROFILE}" target="_blank" rel="noopener">Google Scholar profile</a>.`;
-        return;
-      }
-      pubStatusEl.style.display = "none";
-      items.forEach((pub) => pubListEl.appendChild(makePublicationCard(pub)));
-    }
+  async function fetchJSON(url) {
+    const response = await fetch(url, { headers: { Accept: "application/json" } });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    return response.json();
+  }
 
-    function applyFilters() {
-      const query = pubSearchEl.value.trim().toLowerCase();
-      const year = pubYearEl.value;
-      const filtered = publications.filter((pub) => {
-        const haystack = [pub.title, pub.authors, pub.venue, pub.abstract, pub.year, ...(pub.keywords || [])].join(" ").toLowerCase();
-        const qOk = !query || haystack.includes(query);
-        const yOk = !year || pub.year === year;
-        return qOk && yOk;
-      });
-      renderPublications(filtered);
-    }
+  async function loadPublications() {
+    const sources = [PUBLICATIONS_ENDPOINT, LOCAL_PUBLICATIONS_JSON].filter(Boolean);
 
-    async function fetchJSON(url) {
-      const response = await fetch(url, { headers: { Accept: 'application/json' } });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
-    }
+    for (const src of sources) {
+      try {
+        const data = await fetchJSON(src);
+        const items = Array.isArray(data) ? data : (data.items || []);
 
-    async function loadPublications() {
-      const sources = [PUBLICATIONS_ENDPOINT, LOCAL_PUBLICATIONS_JSON].filter(Boolean);
-      for (const src of sources) {
-        try {
-          const data = await fetchJSON(src);
-          const items = Array.isArray(data) ? data : (data.items || []);
-          publications = items.map(normalizePub).sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
-          if (publications.length) {
-            populateYearFilter(publications);
-            renderPublications(publications);
-            pubStatusEl.innerHTML = `Loaded ${publications.length} publications.`;
-            return;
-          }
-        } catch (err) {
-          console.warn('Publication source failed:', src, err);
+        publications = items
+          .map(normalizePub)
+          .sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+
+        if (publications.length) {
+          allPublications = publications;
+          populateYearFilter(allPublications);
+          applyFilters();
+          return;
         }
+      } catch (err) {
+        console.warn("Publication source failed:", src, err);
       }
-
-      publications = [
-        {
-          title: 'Example publication card',
-          authors: 'A. Author, E. Boyer',
-          venue: 'CVPR',
-          year: '2025',
-          abstract: 'Replace this sample item by a generated publications.json file. The layout already supports teaser images, PDFs, videos, project pages, and code links.',
-          teaser: 'assets/publications/example.jpg',
-          pdf: '',
-          video: '',
-          project: '',
-          scholar: SCHOLAR_PROFILE,
-          code: '',
-          keywords: ['example']
-        }
-      ].map(normalizePub);
-      populateYearFilter(publications);
-      renderPublications(publications);
-      pubStatusEl.style.display = 'block';
-      pubStatusEl.innerHTML = `Using placeholder content. Add <code class="inline">publications.json</code> at the root of the repo, or set <code class="inline">PUBLICATIONS_ENDPOINT</code>.`;
     }
 
-    pubSearchEl.addEventListener('input', applyFilters);
-    pubYearEl.addEventListener('change', applyFilters);
-    loadPublications();
-
-    /*
-      OPTIONAL GENERATOR SCRIPT (Node.js)
-      -----------------------------------
-      Save the block below as scripts/build-publications.mjs and run it locally.
-      It converts a simple publications-source.json file into publications.json.
-      This is the safest GitHub Pages workflow because GitHub Pages itself remains static.
-
-      Example input file: publications-source.json
+    publications = [
       {
-        "items": [
-          {
-            "title": "My Paper",
-            "authors": "A. Author, Edmond Boyer",
-            "venue": "CVPR",
-            "year": 2025,
-            "abstract": "Short summary",
-            "teaser": "assets/publications/my-paper.jpg",
-            "pdf": "https://.../paper.pdf",
-            "video": "https://.../video",
-            "project": "https://.../project"
-          }
-        ]
+        title: "Example publication card",
+        authors: "A. Author, E. Boyer",
+        venue: "CVPR",
+        year: "2025",
+        abstract: "Replace this sample item by a generated publications.json file. The layout supports teaser images, PDFs, videos, project pages, and code links.",
+        teaser: "assets/publications/example.jpg",
+        pdf: "",
+        video: "",
+        code: "",
+        bibtex_url: "",
+        keywords: ["example"]
       }
+    ].map(normalizePub);
 
-      ---------- build-publications.mjs ----------
-      import { readFile, writeFile } from 'node:fs/promises';
+    allPublications = publications;
+    populateYearFilter(allPublications);
+    applyFilters();
 
-      const source = JSON.parse(await readFile('publications-source.json', 'utf8'));
-      const items = (source.items || []).map((item) => ({
-        title: item.title || 'Untitled publication',
-        authors: item.authors || '',
-        venue: item.venue || '',
-        year: item.year || '',
-        abstract: item.abstract || '',
-        teaser: item.teaser || '',
-        pdf: item.pdf || '',
-        video: item.video || '',
-        project: item.project || '',
-        scholar: item.scholar || '',
-        code: item.code || '',
-        keywords: item.keywords || []
-      })).sort((a, b) => Number(b.year || 0) - Number(a.year || 0));
+    pubStatusEl.style.display = "block";
+    pubStatusEl.innerHTML =
+      `Using placeholder content. Add <code class="inline">publications.json</code> at the root of the repo, or set <code class="inline">PUBLICATIONS_ENDPOINT</code>.`;
+  }
 
-      await writeFile('publications.json', JSON.stringify({ items }, null, 2));
-      console.log(`Wrote ${items.length} publications to publications.json`);
-      --------------------------------------------
+  pubSearchEl.addEventListener("input", applyFilters);
+  pubYearEl.addEventListener("change", applyFilters);
 
-      If you want an actual Scholar scraper, do it outside the browser and export publications.json.
-      You can then enrich the records manually with teaser / PDF / video links when available.
-    */
-  </script>
+  loadPublications();
+</script>
 </body>
 </html>
